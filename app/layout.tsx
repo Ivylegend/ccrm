@@ -13,9 +13,25 @@ const balsamiqSans = Balsamiq_Sans({
   variable: "--font-balsamiq-sans",
 });
 
+const siteName = "Children's Creative Resource Ministry";
+const description = "Teaching and equipping children for Christ";
+
 export const metadata: Metadata = {
-  title: "Children Creative Resource Miinistry",
-  description: "Teaching and equipping children for Christ",
+  // Link previews need an absolute image URL (see app/opengraph-image.png).
+  metadataBase: new URL("https://ccrm.pages.dev"),
+  title: siteName,
+  description,
+  openGraph: {
+    type: "website",
+    siteName,
+    title: siteName,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteName,
+    description,
+  },
 };
 
 export default function RootLayout({
