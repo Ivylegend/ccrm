@@ -46,8 +46,8 @@ const Navbar = () => {
     >
       <nav className="w-full mx-auto px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center space-x-2">
-          <div className="h-20 w-28 flex items-center justify-center">
-            <Image src={Logo} alt="CCRM Logo" className="w-full" />
+          <div className="h-20 flex items-center">
+            <Image src={Logo} alt="CCRM Logo" className="h-full w-auto" priority />
           </div>
         </Link>
 

@@ -28,7 +28,7 @@ const MobileNav = () => {
             href="/"
             className="flex cursor-pointer items-center gap-1 px-4"
           >
-            <Image src={Logo} className="w-44" alt="logo" />
+            <Image src={Logo} className="w-28" alt="CCRM Logo" />
           </Link>
 
           <div className="flex flex-col gap-4 pt-6">
