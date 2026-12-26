@@ -18,7 +18,7 @@ const description = "Teaching and equipping children for Christ";
 
 export const metadata: Metadata = {
   // Link previews need an absolute image URL (see app/opengraph-image.png).
-  metadataBase: new URL("https://ccrm.pages.dev"),
+  metadataBase: new URL("https://ccrm.com.ng"),
   title: siteName,
   description,
   openGraph: {
