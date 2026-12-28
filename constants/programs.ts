@@ -92,7 +92,7 @@ export const programs: Program[] = [
     facts: [
       { label: "Who it's for", value: "All boys and girls in the neighbourhood" },
       { label: "When", value: "First Sunday of every month, 4:30 pm" },
-      { label: "Where", value: "St. Matthew's Primary School field, Ajibode, Ibadan" },
+      { label: "Where", value: "Ajibode, Ibadan. Contact us for this month's venue" },
     ],
     tone: "green",
     photos: photosFor("Game outreach", [
@@ -125,7 +125,7 @@ export const programs: Program[] = [
       "Small group discussions appropriate for different age groups",
     ],
     facts: [
-      { label: "When", value: "Every Sunday evening" },
+      { label: "When", value: "Every Sunday evening, except first Sundays" },
       { label: "Where", value: "Ajibode, Ibadan. Contact us for directions" },
       { label: "Hosts", value: "Evangelists Nick and Shola Icha" },
     ],

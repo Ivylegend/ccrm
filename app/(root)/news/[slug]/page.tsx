@@ -3,7 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import NewsList from "@/components/NewsList";
 import PhotoGrid from "@/components/PhotoGrid";
-import { formatDate, getNews } from "@/lib/news";
+import { getNews } from "@/lib/news";
 import { pageMeta, siteUrl } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -37,11 +37,14 @@ export default async function NewsPostPage(props: Props) {
       <article className="wrap pb-16 pt-8 md:pb-24">
         <header className="max-w-4xl">
           <h1 className="text-4xl text-ccrm-blue md:text-6xl">{post.title}</h1>
-          <time dateTime={post.date} className="mt-4 block text-xl">{formatDate(post.date)}</time>
+          <p className="mt-4 text-xl">{post.dateText}</p>
         </header>
         <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={post.image} alt={post.imageAlt} fetchPriority="high" className="max-h-[640px] w-full rounded-[2rem] object-cover lg:sticky lg:top-32" />
+          <figure className="lg:sticky lg:top-32">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={post.image} alt={post.imageAlt} fetchPriority="high" className="max-h-[640px] w-full rounded-[2rem] object-cover object-top" />
+            {post.imageCaption && <figcaption className="mt-3 text-base">{post.imageCaption}</figcaption>}
+          </figure>
           <div className="article" dangerouslySetInnerHTML={{ __html: post.html }} />
         </div>
         {post.photos.length > 0 && (

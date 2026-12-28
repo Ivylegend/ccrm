@@ -14,6 +14,8 @@ export const metadata = pageMeta({
 });
 
 export default function News() {
+  const posts = getNews();
+  const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))];
   return (
     <>
       <PageHeader
@@ -24,9 +26,13 @@ export default function News() {
         imageAlt="CCRM volunteers standing together under the trees"
       />
       <section className="section">
-        <div className="wrap">
-          <h2 className="sr-only">All news</h2>
-          <NewsList posts={getNews()} />
+        <div className="wrap space-y-16">
+          {years.map((year) => (
+            <div key={year}>
+              <h2 className="h-section mb-8">{year}</h2>
+              <NewsList posts={posts.filter((post) => post.date.startsWith(year))} />
+            </div>
+          ))}
         </div>
       </section>
       <NewsletterSignup />

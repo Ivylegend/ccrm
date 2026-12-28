@@ -15,9 +15,11 @@ The website of Children's Creative Resource Ministry, [ccrm.com.ng](https://ccrm
 ---
 title: "Easter outreach 2026"
 date: 2026-04-06
+dateText: "April 2026" # optional, shown instead of the full date
 summary: "One or two sentences. Shown in the news list and in Google results."
 image: /news/easter-2026-1.jpg
 imageAlt: "Describe what is in the photo"
+imageCaption: "Optional caption under the main photo"
 photos:
   - src: /news/easter-2026-2.jpg
     alt: "Describe what is in the photo"

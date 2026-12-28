@@ -11,9 +11,12 @@ export interface NewsPost {
   title: string;
   /** YYYY-MM-DD */
   date: string;
+  /** Shown to readers in place of the full date, e.g. "February 2026". */
+  dateText: string;
   summary: string;
   image: string;
   imageAlt: string;
+  imageCaption?: string;
   photos: { src: string; alt: string }[];
   html: string;
 }
@@ -33,9 +36,11 @@ export function getNews(): NewsPost[] {
         slug: file.replace(/\.md$/, ""),
         title: data.title,
         date,
+        dateText: data.dateText ?? formatDate(date),
         summary: data.summary,
         image: data.image,
         imageAlt: data.imageAlt,
+        imageCaption: data.imageCaption,
         photos: data.photos ?? [],
         html: marked.parse(content, { async: false }),
       };
@@ -43,5 +48,5 @@ export function getNews(): NewsPost[] {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export const formatDate = (date: string) =>
+const formatDate = (date: string) =>
   new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(date));
