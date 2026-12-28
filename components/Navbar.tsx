@@ -1,117 +1,82 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { cn } from "@/lib/utils";
-import { Heart, Menu, X, Image as ImageIcon } from "lucide-react";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
-import Logo from "@/public/ccrm-logo.jpeg";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import Logo from "@/public/ccrm-logo.jpeg";
+import { cn } from "@/lib/utils";
+
+const navItems = [
+  { label: "Home", path: "/" },
+  { label: "About", path: "/about" },
+  { label: "Programs", path: "/programs" },
+  { label: "Gallery", path: "/gallery" },
+  { label: "Resources", path: "/resources" },
+  { label: "Contact", path: "/contact" },
+];
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = usePathname();
-
-  const navItems = [
-    { label: "Home", path: "/" },
-    { label: "About", path: "/about" },
-    { label: "Programs", path: "/programs" },
-    { label: "Gallery", path: "/gallery", icon: ImageIcon },
-    { label: "Resources", path: "/resources" },
-    { label: "Contact", path: "/contact" },
-    { label: "Donate", path: "/donate", icon: Heart },
-  ];
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Close mobile menu when changing routes
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location]);
+  const links = navItems.map((item) => {
+    const current = pathname === item.path;
+    return (
+      <Link
+        key={item.path}
+        href={item.path}
+        onClick={() => setOpen(false)}
+        aria-current={current ? "page" : undefined}
+        className={cn(
+          "border-b-4 px-1 py-2 font-display text-lg font-medium text-ccrm-blue transition-colors",
+          current ? "border-ccrm-yellow" : "border-transparent hover:border-ccrm-blue/25"
+        )}
+      >
+        {item.label}
+      </Link>
+    );
+  });
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out",
-        isScrolled ? "py-3 bg-white shadow-md" : "py-5 bg-white"
-      )}
-    >
-      <nav className="w-full mx-auto px-6 flex items-center justify-between">
-        <Link href="/" className="flex items-center space-x-2">
-          <div className="h-20 flex items-center">
-            <Image src={Logo} alt="CCRM Logo" className="h-full w-auto" priority />
-          </div>
+    <header className="sticky top-0 z-40 border-b border-ccrm-blue/10 bg-white">
+      <nav aria-label="Main" className="wrap flex items-center justify-between py-2.5">
+        <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
+          <Image src={Logo} alt="CCRM home" className="h-[4.5rem] w-auto" priority />
         </Link>
-
-        {/* Desktop Menu */}
-        <div className="hidden lg:flex space-x-1 items-center">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              href={item.path}
-              className={cn(
-                "px-4 py-2 rounded-full font-semibold transition-all duration-300 flex items-center gap-1",
-                location === item.path
-                  ? "text-blue-500 bg-ccrm-yellow/10"
-                  : isScrolled
-                  ? "text-ccrm-blue hover:bg-gray-500"
-                  : "text-black hover:text-ccrm-blue hover:bg-gray-500"
-              )}
-            >
-              {item.icon && <item.icon size={16} />}
-              {item.label}
-              {item.path === "/donate" && (
-                <span className="bg-[#FBBF24] text-[#0A1768] text-xs px-2 py-0.5 rounded-full ml-1">
-                  Support
-                </span>
-              )}
-            </Link>
-          ))}
+        <div className="hidden items-center gap-6 lg:flex">
+          {links}
+          <Link href="/donate" className="btn btn-sun ml-2" aria-current={pathname === "/donate" ? "page" : undefined}>
+            Donate
+          </Link>
         </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="lg:hidden text-ccrm-blue p-2"
-          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link href="/donate" className="btn btn-sun px-5" onClick={() => setOpen(false)}>
+            Donate
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="rounded-full p-3 text-ccrm-blue"
+          >
+            {open ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
       </nav>
-
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 glass-effect bg-white shadow-md animate-fade-in">
-          <div className="py-4 px-6 flex flex-col space-y-3">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                href={item.path}
-                className={cn(
-                  "px-4 py-3 rounded-md font-medium transition-all duration-200 flex items-center gap-2",
-                  location === item.path
-                    ? "text-ccrm-blue bg-ccrm-yellow/20"
-                    : "text-gray-700 hover:text-ccrm-blue hover:bg-gray-100"
-                )}
-              >
-                {item.icon && <item.icon size={18} />}
-                {item.label}
-                {item.path === "/donate" && (
-                  <span className="bg-[#FBBF24] text-[#0A1768] text-xs px-2 py-0.5 rounded-full ml-1">
-                    Support
-                  </span>
-                )}
-              </Link>
-            ))}
-          </div>
+      {open && (
+        <div id="mobile-menu" className="absolute inset-x-0 top-full border-b border-ccrm-blue/10 bg-white shadow-lg lg:hidden">
+          <div className="wrap flex flex-col items-start gap-1 py-5">{links}</div>
         </div>
       )}
     </header>

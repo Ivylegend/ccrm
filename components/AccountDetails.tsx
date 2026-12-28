@@ -1,72 +1,62 @@
 "use client";
 
-import React from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Copy } from "lucide-react";
-import { copyToClipboard } from "@/lib/utils";
+import { useState } from "react";
+import { Check, Copy } from "lucide-react";
+
+const accountNumber = "2301170538";
 
 const AccountDetails = () => {
-  const accounts = [
-    {
-      bank: "UBA Bank",
-      accountName: "Children's Creative Resource Ministry",
-      accountNumber: "2301170538",
-      branchCode: "221",
-    },
-  ];
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(accountNumber);
+      setStatus("copied");
+    } catch {
+      setStatus("failed");
+    }
+    setTimeout(() => setStatus("idle"), 3000);
+  };
 
   return (
-    <section id="bank-transfer" className="py-16 px-6 bg-gray-50 scroll-mt-24">
-      <div className="container mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-display font-bold text-ccrm-blue mb-4">
-            Donate by Bank Transfer
-          </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Transfer your donation to the ministry’s account below. Please include the donation’s purpose in your transfer reference.
+    <section id="bank-transfer" className="section">
+      <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 className="h-section">Donate by bank transfer</h2>
+          <p className="mt-4 max-w-xl text-xl">
+            Transfer your donation to the ministry&apos;s account. Please include
+            the donation&apos;s purpose in your transfer reference.
+          </p>
+          <p className="mt-4 max-w-xl">
+            If you need an acknowledgement, email{" "}
+            <a href="mailto:ccrmjuly2022@gmail.com" className="font-bold text-ccrm-blue underline underline-offset-4">
+              ccrmjuly2022@gmail.com
+            </a>{" "}
+            with your transfer reference.
           </p>
         </div>
-
-        <div className="flex items-center justify-center gap-8 max-w-4xl mx-auto">
-          {accounts.map((account, index) => (
-            <Card key={index} className="overflow-hidden hover-lift">
-              <div className="bg-ccrm-blue text-white p-4">
-                <h3 className="text-xl font-semibold">{account.bank}</h3>
-              </div>
-              <CardContent className="p-6">
-                <div className="space-y-4">
-                  <div>
-                    <p className="text-sm text-gray-500">Account Name</p>
-                    <p className="font-medium">{account.accountName}</p>
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm text-gray-500">Account Number</p>
-                      <p className="font-mono font-medium text-lg">
-                        {account.accountNumber}
-                      </p>
-                    </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() =>
-                        copyToClipboard(account.accountNumber, "Account number")
-                      }
-                    >
-                      <Copy size={14} className="mr-1" /> Copy
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <div className="mt-8 text-center text-gray-600 max-w-2xl mx-auto">
-          <p className="text-sm">
-            After transferring, you can contact the ministry at ccrmjuly2022@gmail.com with your transfer reference if you need an acknowledgement.
+        <div className="on-dark rounded-[2rem] bg-ccrm-blue p-7 text-white sm:p-10">
+          <dl className="space-y-6">
+            <div>
+              <dt>Account number</dt>
+              <dd className="mt-1 font-display text-4xl font-semibold tracking-wide sm:text-5xl">{accountNumber}</dd>
+            </div>
+            <div>
+              <dt>Bank</dt>
+              <dd className="mt-1 font-display text-2xl font-medium">UBA</dd>
+            </div>
+            <div>
+              <dt>Account name</dt>
+              <dd className="mt-1 font-display text-2xl font-medium">Children&apos;s Creative Resource Ministry</dd>
+            </div>
+          </dl>
+          <button type="button" onClick={copy} className="btn btn-sun mt-8">
+            {status === "copied" ? <Check size={20} aria-hidden /> : <Copy size={20} aria-hidden />}
+            {status === "copied" ? "Copied" : "Copy account number"}
+          </button>
+          <p role="status" className={status === "failed" ? "mt-3" : "sr-only"}>
+            {status === "copied" && "Account number copied"}
+            {status === "failed" && "Copying didn't work. Select the number above instead."}
           </p>
         </div>
       </div>

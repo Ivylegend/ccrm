@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Send } from "lucide-react";
 
 const ContactForm = () => {
@@ -29,9 +28,9 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="bg-white rounded-xl p-8 shadow-glass">
-      <h2 className="text-2xl font-display font-bold text-ccrm-blue mb-6">
-        Send Us a Message
+    <div className="rounded-[2rem] bg-ccrm-mist p-6 sm:p-10">
+      <h2 className="mb-6 text-3xl text-ccrm-blue">
+        Send us a message
       </h2>
 
       <form onSubmit={handleSubmit} className="space-y-6" aria-busy={sending}>
@@ -40,9 +39,9 @@ const ContactForm = () => {
           <div>
             <label
               htmlFor="name"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="mb-1.5 block font-bold"
             >
-              Your Name
+              Your name
             </label>
             <input
               type="text"
@@ -50,16 +49,15 @@ const ContactForm = () => {
               name="name"
               maxLength={120}
               required
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-ccrm-blue/50 focus:border-ccrm-blue transition-colors"
-              placeholder="John Doe"
+              className="field"
             />
           </div>
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="mb-1.5 block font-bold"
             >
-              Email Address
+              Email address
             </label>
             <input
               type="email"
@@ -67,8 +65,7 @@ const ContactForm = () => {
               name="email"
               maxLength={254}
               required
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-ccrm-blue/50 focus:border-ccrm-blue transition-colors"
-              placeholder="john@example.com"
+              className="field"
             />
           </div>
         </div>
@@ -76,7 +73,7 @@ const ContactForm = () => {
         <div>
           <label
             htmlFor="subject"
-            className="block text-sm font-medium text-gray-700 mb-1"
+            className="mb-1.5 block font-bold"
           >
             Subject
           </label>
@@ -86,15 +83,14 @@ const ContactForm = () => {
             name="subject"
             maxLength={200}
             required
-            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-ccrm-blue/50 focus:border-ccrm-blue transition-colors"
-            placeholder="How can we help you?"
+            className="field"
           />
         </div>
 
         <div>
           <label
             htmlFor="message"
-            className="block text-sm font-medium text-gray-700 mb-1"
+            className="mb-1.5 block font-bold"
           >
             Message
           </label>
@@ -104,22 +100,21 @@ const ContactForm = () => {
             maxLength={5000}
             rows={5}
             required
-            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-ccrm-blue/50 focus:border-ccrm-blue transition-colors resize-none"
-            placeholder="Please write your message here..."
+            className="field resize-y"
           ></textarea>
         </div>
 
         <div>
-          <Button
+          <button
             type="submit"
             disabled={sending}
-            className="w-full bg-ccrm-blue text-white hover:bg-ccrm-lightBlue transition-all duration-300"
+            className="btn btn-brand w-full sm:w-auto"
           >
-            <Send size={16} className="mr-2" />
-            {sending ? "Sending…" : "Send Message"}
-          </Button>
+            <Send size={20} aria-hidden />
+            {sending ? "Sending…" : "Send message"}
+          </button>
         </div>
-        {status && <p role={failed ? "alert" : "status"} className={failed ? "text-red-700" : "text-green-700"}>{status}</p>}
+        {status && <p role={failed ? "alert" : "status"} className={failed ? "text-ccrm-red" : "text-ccrm-green"}>{status}</p>}
       </form>
     </div>
   );

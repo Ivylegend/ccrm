@@ -3,11 +3,8 @@ import {
   Facebook,
   FileText,
   Gamepad,
-  Gift,
-  Heart,
   Mail,
   PhoneCallIcon,
-  Tent,
   Video,
 } from "lucide-react";
 import fleshandspirit from "@/public/games/flesh-and-spirit.jpg";
@@ -103,55 +100,29 @@ export const involvementWays = [
   },
 ];
 
-export const programs = [
-  {
-    title: "Weekly Bible Club",
-    description:
-      "Our weekly Bible Club is a great way for children to learn about God's love and make new friends.",
-    icon: <BookOpen size={24} />,
-    link: "/programs#bible-clubs",
-    iconClassName: "bg-green-500",
-  },
-  {
-    title: "Character & Charisma Camp",
-    description:
-      "Our annual holiday camp for children aged 4-15 focuses on building godly character and ethics through talks, Bible lessons, and creative activities.",
-    icon: <Tent size={24} />,
-    link: "/programs#holiday-camps",
-    iconClassName: "bg-purple-500",
-  },
-  {
-    title: "Monthly Game Outreach",
-    description:
-      "On the first Sunday of every month, we host a games and sports event for local children, followed by a sharing of God's Word and an altar call.",
-    icon: <Gamepad size={24} />,
-    link: "/programs#game-outreach",
-    iconClassName: "bg-blue-500",
-  },
-  {
-    title: "Easter Outreach",
-    description:
-      "Our Easter program feature worship, Bible lessons, games, and gift-giving. We also make an altar call for children to decide for Christ.",
-    icon: <Heart size={24} />,
-    link: "/programs#easter-outreach",
-    iconClassName: "bg-pink-500",
-  },
-  {
-    title: "Christmas Outreach",
-    description:
-      "Our Christmas program feature worship, Bible lessons, games, and gift-giving. We also make an altar call for children to decide for Christ.",
-    icon: <Gift size={24} />,
-    link: "/programs#christmas-outreach",
-    iconClassName: "bg-red-500",
-  },
-  {
-    title: "Training Programmes",
-    description:
-      "At CCRM, we're passionate about equipping children's teachers, caregivers, and parents with the skills and knowledge needed to inspire and nurture young minds. Our comprehensive training programmes, offered both online and onsite, provide practical insights and expert guidance.",
-    icon: <BookOpen size={24} />,
-    link: "/programs#training",
-    iconClassName: "bg-orange-500",
-  },
+export const needs = [
+  "Intercessors",
+  "Volunteers",
+  "CCRM offices/accommodation",
+  "Office equipment and accessories",
+  "A bus",
+  "Game and sports equipment",
+  "Gadgets and tools for recreational and resource centres",
+  "Play fields to host games and sports outreaches",
+  "Financial support",
+];
+
+export const aims = [
+  "Communicate God's Word in creative and fun ways to children",
+  "Create, publish, and distribute resource materials for children",
+  "Provide resource and recreational centres for children, parents, and children's ministers",
+  "Distribute children's Bibles and other resource materials",
+  "Teach children God's Word for life transformation using resource materials",
+  "Win children to Christ through evangelistic and educational programmes",
+  "Focus on developing godly character alongside spiritual gifts and talents",
+  "Provide counselling and training for parents and children's ministers",
+  "Establish a children's discipleship programme/junior Bible school",
+  "Offer practical aid (charity, scholarships) to children and those in need",
 ];
 
 export const resourceCategories = [
@@ -159,29 +130,29 @@ export const resourceCategories = [
     title: "Curriculum Materials",
     description:
       "Comprehensive, age-appropriate Bible study materials for different contexts",
-    icon: <BookOpen className="h-8 w-8 text-white" />,
-    color: "bg-blue-500",
+    icon: <BookOpen className="h-7 w-7" />,
+    tone: "sky" as const,
   },
   {
     title: "Activity Guides",
     description:
       "Creative activities, games, and crafts that reinforce biblical lessons",
-    icon: <FileText className="h-8 w-8 text-white" />,
-    color: "bg-green-500",
+    icon: <FileText className="h-7 w-7" />,
+    tone: "green" as const,
   },
   {
     title: "Visual Resources",
     description:
       "Videos, presentations, and visual aids to enhance children's learning",
-    icon: <Video className="h-8 w-8 text-white" />,
-    color: "bg-purple-500",
+    icon: <Video className="h-7 w-7" />,
+    tone: "blue" as const,
   },
   {
     title: "Bible Games",
     description:
       "Godly games that teach children about biblical truths and character-building",
-    icon: <Gamepad className="h-8 w-8 text-white" />,
-    color: "bg-pink-500",
+    icon: <Gamepad className="h-7 w-7" />,
+    tone: "red" as const,
   },
 ];
 

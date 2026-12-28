@@ -6,6 +6,8 @@ export default {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./constants/**/*.{ts,tsx}",
+    "./lib/**/*.{ts,tsx}",
   ],
   theme: {
     extend: {
@@ -60,9 +62,16 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // Taken from the logo. Red, green and blue are deepened slightly so white text on them stays readable.
         ccrm: {
-          blue: "#0A1768",
-          yellow: "#FBBF24",
+          blue: "#2E3192",
+          deep: "#20226B",
+          yellow: "#FDCB0F",
+          red: "#D31F26",
+          green: "#007F3E",
+          sky: "#0073B5",
+          ink: "#36383D",
+          mist: "#ECF3FB",
         },
       },
       borderRadius: {
@@ -71,8 +80,8 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        comic: "var(--font-comic-neue)",
-        balsamiq: "var(--font-balsamiq-sans)",
+        display: ["var(--font-display)", "Arial Rounded MT Bold", "sans-serif"],
+        body: ["var(--font-body)", "Verdana", "sans-serif"],
       },
     },
   },

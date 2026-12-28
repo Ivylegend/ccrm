@@ -4,6 +4,8 @@ interface GalleryImage {
   id: number;
   src: string;
   alt: string;
-  tags: string[];
+  group: string;
   thumbnail: string;
+  width: number;
+  height: number;
 }

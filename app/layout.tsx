@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { Comic_Neue, Balsamiq_Sans } from "next/font/google";
+import { Figtree, Fredoka } from "next/font/google";
 import "./globals.css";
 
-const comicNeue = Comic_Neue({
+// Fredoka echoes the rounded lettering in the logo.
+const display = Fredoka({
   subsets: ["latin"],
-  weight: ["300", "400", "700"],
-  variable: "--font-comic-neue",
+  variable: "--font-display",
 });
-const balsamiqSans = Balsamiq_Sans({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-balsamiq-sans",
+const body = Figtree({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-body",
 });
 
 const siteName = "Children's Creative Resource Ministry";
@@ -21,6 +20,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ccrm.com.ng"),
   title: siteName,
   description,
+  // Keep the staging site out of search results.
+  ...(process.env.CF_PAGES_BRANCH === "staging" && {
+    robots: { index: false, follow: false },
+  }),
   openGraph: {
     type: "website",
     siteName,
@@ -42,7 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${comicNeue.variable} ${balsamiqSans.variable} antialiased`}
+        className={`${display.variable} ${body.variable}`}
       >
         {children}
       </body>
