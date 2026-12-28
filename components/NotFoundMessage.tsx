@@ -1,8 +1,8 @@
 import Link from "next/link";
-import PageFan from "./PageFan";
+import LogoEmblem from "./LogoEmblem";
 
 const NotFoundMessage = () => (
-  <section className="bg-ccrm-yellow text-ccrm-deep">
+  <section className="bg-ccrm-mist text-ccrm-blue">
     <div className="wrap flex flex-col items-center pt-20 text-center">
       <h1 className="text-4xl md:text-6xl">We can&apos;t find that page</h1>
       <p className="mt-5 max-w-xl text-xl">
@@ -13,7 +13,7 @@ const NotFoundMessage = () => (
         <Link href="/programs" className="btn btn-line">See our programs</Link>
         <Link href="/contact" className="btn btn-line">Contact us</Link>
       </div>
-      <PageFan className="mt-14 w-full max-w-2xl" />
+      <LogoEmblem className="mb-16 mt-12 w-full max-w-md" />
     </div>
   </section>
 );

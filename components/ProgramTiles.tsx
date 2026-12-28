@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { programs } from "@/constants/programs";
+import { programPath, programs } from "@/constants/programs";
 import { toneFills, tones } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
@@ -13,18 +13,13 @@ const spans = [
   "lg:col-span-5",
   "lg:col-span-7",
 ];
-const focus: Record<string, string> = {
-  "bible-clubs": "center 20%",
-  "bible-distribution": "center 22%",
-  "game-outreach": "center 30%",
-};
 
 const ProgramTiles = () => (
   <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
     {programs.map((program, i) => (
-      <li key={program.id} className={cn(spans[i], i === 6 && "sm:col-span-2")}>
+      <li key={program.slug} className={cn(spans[i], i === 6 && "sm:col-span-2")}>
         <Link
-          href={`/programs#${program.id}`}
+          href={programPath(program)}
           className={cn("group flex h-full flex-col overflow-hidden rounded-3xl", tones[program.tone])}
         >
           <div className="relative h-60 shrink-0 overflow-hidden lg:h-72">
@@ -34,7 +29,7 @@ const ProgramTiles = () => (
               alt={program.photos[0].alt}
               loading="lazy"
               className="h-full w-full object-cover"
-              style={{ objectPosition: focus[program.id] }}
+              style={{ objectPosition: program.focus }}
             />
             <svg
               aria-hidden="true"

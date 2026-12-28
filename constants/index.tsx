@@ -49,28 +49,6 @@ export const socialLinks = [
   },
 ];
 
-export const navLinks = [
-  {
-    name: "About Us",
-    // url: "/about",
-    dropdown: [
-      { name: "How it all began", url: "/about#begining" },
-      { name: "The President's Blessing", url: "/about#blessing" },
-      { name: "Our Vision & Mission", url: "/about#vision" },
-    ],
-  },
-  {
-    name: "Programs",
-    // url: "/programs",
-    dropdown: [
-      { name: "Children Program", url: "/programs#children" },
-      { name: "Community Outreach", url: "/programs#easter-outreach" },
-    ],
-  },
-  { name: "Newsletter", url: "/newsletter" },
-  { name: "Resources", url: "/resources" },
-];
-
 export const involvementWays = [
   {
     title: "Volunteering",
@@ -156,9 +134,21 @@ export const resourceCategories = [
   },
 ];
 
+export const resourcePhones = [
+  { href: "tel:+2347084925570", label: "0708 492 5570" },
+  { href: "tel:+2348062302890", label: "0806 230 2890" },
+];
+
 export const featuredResources = [
   {
+    slug: "flesh-and-spirit",
     title: "Flesh & Spirit",
+    details: "The board shows works of the flesh such as anger, jealousy, lying, stealing and cheating, alongside the fire and dove of the Holy Spirit, with a crown to reach at the end.",
+    contents: [] as string[],
+    seo: {
+      title: "Flesh & Spirit Bible Board Game | Character Building for Children | CCRM",
+      description: "A Bible board game from Nigeria that builds godly character and encourages Spirit-filled living. Great for children, teens and families. Order from CCRM.",
+    },
     description: {
       title: "Build godly character and live a Spirit-filled life! This game:",
       body: [
@@ -171,7 +161,14 @@ export const featuredResources = [
     image: fleshandspirit,
   },
   {
+    slug: "overcomers",
     title: "Overcomers",
+    details: "The Overcomers wheel is played with power cards. Around it, players face the flesh, worldliness and Satan's stronghold.",
+    contents: [] as string[],
+    seo: {
+      title: "Overcomers Bible Board Game | Victorious Christian Living | CCRM",
+      description: "Overcomers is a Bible board game that teaches children and teens how to overcome sin and Satan, with 7 principles for victorious Christian living.",
+    },
     description: {
       title: "Join the battle for spiritual victory! Players will discover:",
       body: [
@@ -184,7 +181,14 @@ export const featuredResources = [
     image: overcomers,
   },
   {
+    slug: "love-city",
     title: "Love City",
+    details: "The heart-shaped board takes players through a whole city, with a market, school, bank, prison, playground, street corner and Bible club. At each stop there are people to love in practical ways.",
+    contents: [] as string[],
+    seo: {
+      title: "Love City Bible Board Game | Practical Christian Living | CCRM",
+      description: "Love City is a Bible board game that teaches children to visit the sick, help the poor, give to God and share Christ's love. Order from CCRM Nigeria.",
+    },
     description: {
       title:
         "Live out your faith in a city that needs love! This game encourages:",
@@ -198,7 +202,14 @@ export const featuredResources = [
     image: lovecity,
   },
   {
+    slug: "bible-card-games",
     title: "Card Games",
+    details: "The set features three games on spiritual warfare and soul winning.",
+    contents: ["God's Armour Game", "God's Power Game", "Soulwinner playing cards"] as string[],
+    seo: {
+      title: "Bible Card Games: God's Armour, God's Power & Soulwinner | CCRM",
+      description: "Three Christian card games for children, teens and families on spiritual warfare and soul winning: God's Armour, God's Power and Soulwinner.",
+    },
     description: {
       title:
         "Equip for Battle, Empower for Evangelism. Get ready to engage in epic spiritual battles and emerge victorious for Christ! Our card games are designed to:",
@@ -213,7 +224,14 @@ export const featuredResources = [
   },
 
   {
+    slug: "childrens-gospel-tract",
     title: "Children's Gospel Tract",
+    details: "The tract is titled \"A Brand New Life\". Each page has a picture, a short explanation and Bible verses to read.",
+    contents: ["All have sinned", "Everyone needs God", "God's amazing love", "Repent and turn to Jesus", "A new life", "You need to grow as a child of God", "Everlasting life"] as string[],
+    seo: {
+      title: "Children's Gospel Tract: A Brand New Life | CCRM Nigeria",
+      description: "An illustrated gospel tract that explains salvation to children in simple words, with pictures and Bible verses. Hard copies available from CCRM.",
+    },
     description: {
       title:
         "A child-friendly gospel presentation designed to clearly communicate salvation.",
@@ -228,7 +246,14 @@ export const featuredResources = [
   },
 
   {
+    slug: "visual-aids-training-kit",
     title: "Visual Aids Training Kit",
+    details: "The kit gives children's teachers samples and pictures they can use in class.",
+    contents: ["A sample Bible lesson", "Activity samples: colouring, a maze, a word search and picture matching", "Visualised memory verses and a memory verse craft", "Stick figure and facial expression drawing", "Picture sets on salvation, the Holy Spirit, talents and gifts, and practical Christianity and career"] as string[],
+    seo: {
+      title: "Visual Aids Training Kit for Sunday School Teachers | CCRM",
+      description: "A teaching kit for Sunday school and children's church: sample Bible lesson, activity sheets, visualised memory verses and picture sets. From CCRM Nigeria.",
+    },
     description: {
       title:
         "A complete visual teaching toolkit to enhance children's ministry lessons.",
@@ -243,7 +268,14 @@ export const featuredResources = [
   },
 
   {
+    slug: "holy-spirit-flashcards",
     title: "Holy Spirit Lesson Flashcards",
+    details: "Each picture card shows one thing the Bible teaches about the Holy Spirit, with a verse to read.",
+    contents: ["Gentle and peaceful, like a dove", "Our Comforter", "Our Teacher", "Our Helper", "Our Advocate", "He empowers us", "A voice in our conscience", "He anoints us", "He purifies us with His fire", "He flows like rivers out of our hearts"] as string[],
+    seo: {
+      title: "Holy Spirit Flashcards for Children | Bible Lesson Cards | CCRM",
+      description: "Illustrated flashcards that teach children who the Holy Spirit is, with a Bible verse on each card. For Sunday school, Bible clubs and outreach.",
+    },
     description: {
       title:
         "Engaging flashcards designed to teach children about the Holy Spirit.",
@@ -258,7 +290,14 @@ export const featuredResources = [
   },
 
   {
+    slug: "holy-spirit-teachers-manual",
     title: "Holy Spirit Lesson Teacher's Manual",
+    details: "The manual goes with the Holy Spirit flashcards. It gives the teacher simple words and scriptures for each picture.",
+    contents: ["A lesson for each picture, from the dove to living water", "How to receive the baptism of the Holy Spirit", "Steps with scripture references", "A note to the teacher on preparing and praying with children"] as string[],
+    seo: {
+      title: "Holy Spirit Lesson Teacher's Manual for Children's Ministry | CCRM",
+      description: "A teacher's manual for teaching children about the Holy Spirit, with scripture references and a lesson for each flashcard. Order from CCRM Nigeria.",
+    },
     description: {
       title:
         "A comprehensive guide to teaching children about the Holy Spirit.",
@@ -273,7 +312,14 @@ export const featuredResources = [
   },
 
   {
+    slug: "salvation-discipleship-flashcards",
     title: "Salvation & Discipleship Flashcards",
+    details: "Twelve picture cards take children from the need for salvation to living as a follower of Jesus.",
+    contents: ["All have sinned", "Everyone needs God", "God loves everyone", "Jesus died to save everyone", "Turn to Jesus and receive a new life", "Everlasting life", "Follow Jesus", "Pray, read your Bible and be filled with the Holy Spirit", "Go to church", "Go to Bible club", "Love everyone like Jesus", "Tell others about Jesus"] as string[],
+    seo: {
+      title: "Salvation & Discipleship Flashcards for Children | CCRM",
+      description: "Twelve illustrated flashcards that explain salvation and discipleship to children, with Bible verses. For Bible clubs, Sunday school and outreach.",
+    },
     description: {
       title:
         "Visual flashcards that explain salvation and foundational discipleship truths.",
@@ -288,7 +334,14 @@ export const featuredResources = [
   },
 
   {
+    slug: "salvation-discipleship-teachers-manual",
     title: "Salvation & Discipleship Lessons - Teacher's Manual",
+    details: "The manual goes with the Salvation & Discipleship flashcards. Each of its 12 lessons has scriptures to read, words for the teacher to say and a one-line lesson to remember.",
+    contents: ["All have sinned", "Everyone needs God", "God's amazing love", "God's Lamb for sacrifice", "Turn to Jesus, and a new life", "Everlasting life", "Follow Jesus", "Stay connected and strong", "Church family", "Bible club", "Love like Jesus", "Tell others"] as string[],
+    seo: {
+      title: "Salvation & Discipleship Lessons for Children: Teacher's Manual | CCRM",
+      description: "12 ready-to-teach Bible lessons on salvation and discipleship for children, with scriptures and teacher's words. Order the manual from CCRM Nigeria.",
+    },
     description: {
       title:
         "A structured curriculum for teaching salvation and discipleship principles.",

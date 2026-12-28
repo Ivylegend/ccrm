@@ -3,7 +3,7 @@ import Link from "next/link";
 import founders from "@/public/founders.jpeg";
 
 const HowItBegan = () => (
-  <section className="section">
+  <section className="section bg-ccrm-mist">
     <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <Image
         src={founders}

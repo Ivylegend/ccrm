@@ -7,7 +7,17 @@ import ProgramTiles from "@/components/ProgramTiles";
 import NeedsList from "@/components/NeedsList";
 import InvolvementWays from "@/components/InvolvementWays";
 import CallToAction from "@/components/CallToAction";
+import { pageMeta } from "@/lib/seo";
 import { Scripture } from "@/components/OurVision";
+
+export const metadata = pageMeta({
+  title: "About CCRM | Christian Children's Organisation in Ibadan, Nigeria",
+  description:
+    "How Evangelists Nick and Shola Icha began Children's Creative Resource Ministry in 2022, and our vision, mission, strategy and ways to get involved.",
+  path: "/about",
+  image: "/web/heritage-banner.webp",
+  imageAlt: "Six smiling Nigerian children in traditional dress",
+});
 
 export default function About() {
   return (
@@ -119,12 +129,15 @@ export default function About() {
           </p>
         </div>
         <Image
-          src="/web/about-banner.webp"
-          width={1600}
-          height={481}
-          alt="Six smiling children in traditional Nigerian head coverings"
-          className="mx-auto h-auto w-full max-w-[1600px]"
+          src="/web/heritage-banner.webp"
+          width={1275}
+          height={362}
+          alt="Six smiling Nigerian children in traditional dress from different cultures"
+          className="mx-auto h-auto w-full max-w-[1275px]"
         />
+        <p className="bg-ccrm-yellow px-5 py-6 text-center font-display text-2xl font-semibold text-ccrm-deep md:text-3xl">
+          Lo, children are a heritage of the Lord: Psalm 127:3
+        </p>
       </section>
 
       <section className="section">

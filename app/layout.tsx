@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree, Fredoka } from "next/font/google";
+import JsonLd from "@/components/JsonLd";
+import { organizationLd, siteName, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 // Fredoka echoes the rounded lettering in the logo.
@@ -12,29 +14,14 @@ const body = Figtree({
   variable: "--font-body",
 });
 
-const siteName = "Children's Creative Resource Ministry";
-const description = "Teaching and equipping children for Christ";
-
 export const metadata: Metadata = {
-  // Link previews need an absolute image URL (see app/opengraph-image.png).
-  metadataBase: new URL("https://ccrm.com.ng"),
-  title: siteName,
-  description,
+  metadataBase: new URL(siteUrl),
+  title: { default: siteName, template: `%s | ${siteName}` },
+  description: "Teaching and equipping children for Christ",
   // Keep the staging site out of search results.
   ...(process.env.CF_PAGES_BRANCH === "staging" && {
     robots: { index: false, follow: false },
   }),
-  openGraph: {
-    type: "website",
-    siteName,
-    title: siteName,
-    description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteName,
-    description,
-  },
 };
 
 export default function RootLayout({
@@ -43,11 +30,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-NG">
       <body
         className={`${display.variable} ${body.variable}`}
       >
         {children}
+        <JsonLd data={organizationLd} />
       </body>
     </html>
   );

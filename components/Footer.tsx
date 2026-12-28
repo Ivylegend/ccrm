@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { programs } from "@/constants/programs";
+import { programPath, programs } from "@/constants/programs";
 
 const pages = [
   { label: "About us", href: "/about" },
   { label: "Our programs", href: "/programs" },
   { label: "Gallery", href: "/gallery" },
   { label: "Resources", href: "/resources" },
+  { label: "News", href: "/news" },
   { label: "Newsletter", href: "/newsletter" },
   { label: "Contact", href: "/contact" },
   { label: "Donate", href: "/donate" },
@@ -37,8 +38,8 @@ const Footer = () => (
         <h2 className="text-xl">Programs</h2>
         <ul className="mt-3">
           {programs.map((program) => (
-            <li key={program.id}>
-              <Link href={`/programs#${program.id}`} className={link}>{program.title}</Link>
+            <li key={program.slug}>
+              <Link href={programPath(program)} className={link}>{program.title}</Link>
             </li>
           ))}
         </ul>

@@ -2,6 +2,14 @@ import PageHeader from "@/components/PageHeader";
 import ContactInfo from "@/components/ContactInfo";
 import ContactForm from "@/components/ContactForm";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: "Contact CCRM | Children's Ministry in Ajibode, Ibadan",
+  description:
+    "Call, WhatsApp, email or visit Children's Creative Resource Ministry in Ajibode, Ibadan. Ask about programs, resources, volunteering or an outreach near you.",
+  path: "/contact",
+});
 
 const Contact = () => (
   <>

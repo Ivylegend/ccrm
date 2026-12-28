@@ -7,6 +7,14 @@ import PageHeader from "@/components/PageHeader";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import InvolvementWays from "@/components/InvolvementWays";
 import AccountDetails from "@/components/AccountDetails";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: "Newsletter | Children's Creative Resource Ministry",
+  description:
+    "Read the CCRM newsletter with reports and photos from our camps, game outreaches, Easter and Christmas events, and ask for future updates by email.",
+  path: "/newsletter",
+});
 
 const pages = [News1, News2, News3, News4];
 

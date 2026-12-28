@@ -1,4 +1,4 @@
-import PageFan from "./PageFan";
+import LogoEmblem from "./LogoEmblem";
 
 interface CallToActionProps {
   title: string;
@@ -7,14 +7,14 @@ interface CallToActionProps {
 }
 
 const CallToAction = ({ title, text, children }: CallToActionProps) => (
-  <section className="overflow-hidden bg-ccrm-yellow text-ccrm-deep">
-    <div className="wrap grid items-end gap-10 pt-16 md:pt-20 lg:grid-cols-2">
-      <div className="lg:pb-20">
-        <h2 className="text-[1.9rem] md:text-[2.75rem]">{title}</h2>
+  <section className="border-t-8 border-ccrm-yellow bg-white">
+    <div className="wrap grid items-center gap-10 py-16 md:py-20 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 className="h-section">{title}</h2>
         <p className="mt-4 max-w-xl text-xl">{text}</p>
-        <div className="mt-8 flex flex-wrap gap-4">{children}</div>
+        <div className="mt-8 flex flex-wrap gap-4 text-ccrm-blue">{children}</div>
       </div>
-      <PageFan className="mx-auto w-full max-w-xl translate-y-1" />
+      <LogoEmblem className="mx-auto w-full max-w-md" />
     </div>
   </section>
 );

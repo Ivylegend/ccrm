@@ -1,5 +1,5 @@
 import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 
 export default function RootLayout({
   children,
@@ -8,7 +8,7 @@ export default function RootLayout({
 }>) {
   return (
     <>
-      <Navbar />
+      <SiteHeader />
       <main>{children}</main>
       <Footer />
     </>

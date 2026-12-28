@@ -10,7 +10,7 @@ const strip = [
 ];
 
 const ImpactSection = () => (
-  <section className="section bg-ccrm-mist">
+  <section className="section">
     <div className="wrap">
       <h2 className="h-section">Making a difference in children&apos;s lives</h2>
       <p className="mt-4 max-w-2xl text-xl">

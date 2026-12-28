@@ -165,3 +165,32 @@ html {
     clip-path: url(#page-edge-side);
   }
 }
+
+/* Text of news posts, written in Markdown */
+@layer components {
+  .article > * + * {
+    @apply mt-5;
+  }
+  .article p {
+    @apply text-xl;
+  }
+  .article h2,
+  .article h3 {
+    @apply mt-9 text-2xl text-ccrm-blue;
+  }
+  .article ul {
+    @apply list-disc space-y-2 pl-6 marker:text-ccrm-red;
+  }
+  .article ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .article a {
+    @apply font-semibold text-ccrm-blue underline decoration-2 underline-offset-4;
+  }
+  .article img {
+    @apply rounded-3xl;
+  }
+  .article blockquote {
+    @apply space-y-2 border-l-8 border-ccrm-yellow pl-6 font-display text-ccrm-blue;
+  }
+}

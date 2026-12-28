@@ -2,33 +2,35 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import CallToAction from "@/components/CallToAction";
-import { featuredResources, resourceCategories } from "@/constants";
+import { featuredResources, resourceCategories, resourcePhones } from "@/constants";
+import { pageMeta } from "@/lib/seo";
 import { tones } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
 const games = featuredResources.filter((r) => !r.isNewRelease);
 const teaching = featuredResources.filter((r) => r.isNewRelease);
 
-const phones = [
-  { href: "tel:+2347084925570", label: "0708 492 5570" },
-  { href: "tel:+2348062302890", label: "0806 230 2890" },
-];
-
 const ResourceItem = ({ resource }: { resource: (typeof featuredResources)[number] }) => (
-  <li className="flex flex-col">
-    <div className="flex h-80 items-center justify-center rounded-3xl bg-ccrm-mist p-5">
-      <Image src={resource.image} alt={`${resource.title} cover`} className="h-full w-full object-contain" />
-    </div>
-    <p className="mt-5">{resource.type}</p>
-    <h3 className="text-2xl text-ccrm-blue">{resource.title}</h3>
-    <p className="mt-2">{resource.description.title}</p>
-    <ul className="mt-3 list-disc space-y-1.5 pl-6 marker:text-ccrm-red">
-      {resource.description.body.map((text) => (
-        <li key={text}>{text}</li>
-      ))}
-    </ul>
+  <li>
+    <Link href={`/resources/${resource.slug}`} className="group block">
+      <div className="flex h-80 items-center justify-center rounded-3xl bg-ccrm-mist p-5">
+        <Image src={resource.image} alt={`${resource.title} preview`} className="h-full w-full object-contain" />
+      </div>
+      <p className="mt-5">{resource.type}</p>
+      <h3 className="text-2xl text-ccrm-blue underline-offset-4 group-hover:underline">{resource.title}</h3>
+    </Link>
+    <p className="mt-2">{resource.description.title.replace(/ (This game( encourages)?|Players will discover|Our card games are designed to):$/, "")}</p>
   </li>
 );
+
+export const metadata = pageMeta({
+  title: "Children's Ministry Resources in Nigeria: Bible Games, Flashcards & Manuals | CCRM",
+  description:
+    "Bible board games, card games, flashcards, gospel tracts and teacher's manuals for Sunday school, children's church and Bible clubs. Order from CCRM Nigeria.",
+  path: "/resources",
+  image: "/web/bible-games.webp",
+  imageAlt: "Bible board games and card games from CCRM",
+});
 
 const Resources = () => (
   <>
@@ -94,7 +96,7 @@ const Resources = () => (
       <div className="wrap flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between">
         <h2 className="text-3xl">Call to order any of these resources</h2>
         <div className="flex flex-wrap gap-4">
-          {phones.map((phone) => (
+          {resourcePhones.map((phone) => (
             <a key={phone.href} href={phone.href} className="btn btn-white">{phone.label}</a>
           ))}
         </div>

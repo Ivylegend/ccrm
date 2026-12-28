@@ -1,37 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CCRM website
 
-## Getting Started
+The website of Children's Creative Resource Ministry, [ccrm.com.ng](https://ccrm.com.ng). Built with Next.js and exported as a static site to Cloudflare Pages.
 
-First, run the development server:
+- `main` publishes to the live site.
+- `staging` publishes to the staging site, which is hidden from search engines.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Add a news post
+
+1. Add the photos to `public/news/`. JPG or WebP, about 1200 pixels wide.
+2. Add a file to `content/news/`. Its name becomes the web address, so `easter-outreach-2026.md` becomes `/news/easter-outreach-2026`. Use lowercase letters, numbers and hyphens.
+3. Fill it in like this:
+
+```md
+---
+title: "Easter outreach 2026"
+date: 2026-04-06
+summary: "One or two sentences. Shown in the news list and in Google results."
+image: /news/easter-2026-1.jpg
+imageAlt: "Describe what is in the photo"
+photos:
+  - src: /news/easter-2026-2.jpg
+    alt: "Describe what is in the photo"
+---
+
+Write the story here.
+
+## A heading
+
+- A list item
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+If there are no extra photos, write `photos: []`. The post appears once the change is saved to the branch and the site rebuilds.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where other content lives
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Programs: `constants/programs.ts`
+- Resources: `constants/index.tsx`
+- Page titles and descriptions for search engines: `metadata` at the top of each page, and `seo` on each program and resource
 
-## Learn More
+## Run it on your computer
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# ccrm
+```bash
+npm install
+npm run dev
+```

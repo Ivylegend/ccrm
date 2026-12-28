@@ -1,11 +1,11 @@
 import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 import NotFoundMessage from "@/components/NotFoundMessage";
 
 export default function NotFound() {
   return (
     <>
-      <Navbar />
+      <SiteHeader />
       <main>
         <NotFoundMessage />
       </main>
