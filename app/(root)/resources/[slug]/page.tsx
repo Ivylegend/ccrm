@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CallToAction from "@/components/CallToAction";
-import { featuredResources, resourcePhones } from "@/constants";
-import { pageMeta } from "@/lib/seo";
+import { featuredResources, formatPrice, resourcePhones } from "@/constants";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta, siteUrl } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -42,11 +43,14 @@ export default async function ResourcePage(props: Props) {
           aria-label={`Open the ${resource.title} picture full size`}
           className="block rounded-[2rem] bg-ccrm-mist p-6 sm:p-10 lg:sticky lg:top-32"
         >
-          <Image src={resource.image} alt={`Preview of ${resource.title}`} priority className="mx-auto max-h-[620px] w-auto max-w-full object-contain" />
+          <Image src={resource.image} alt={`Preview of ${resource.title}`} priority className="mx-auto max-h-[760px] w-auto max-w-full object-contain" />
         </a>
         <div>
           <p>{resource.type}</p>
           <h1 className="text-4xl text-ccrm-blue md:text-5xl">{resource.title}</h1>
+          {resource.price && (
+            <p className="mt-3 font-display text-3xl font-semibold text-ccrm-green">{formatPrice(resource.price)}</p>
+          )}
           <p className="mt-5 text-xl">{resource.description.title}</p>
           <ul className="mt-4 list-disc space-y-2 pl-6 marker:text-ccrm-red">
             {resource.description.body.map((text) => <li key={text}>{text}</li>)}
@@ -62,16 +66,45 @@ export default async function ResourcePage(props: Props) {
             <h2 className="text-2xl">Order this resource</h2>
             <p className="mt-2">
               {resource.isNewRelease ? "Hard copies are available for purchase. " : ""}
-              Call us to ask about price and delivery.
+              {resource.price ? `${formatPrice(resource.price)} each. Call or message us on WhatsApp to order.` : "Call us to ask about price and delivery."}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               {resourcePhones.map((phone) => (
                 <a key={phone.href} href={phone.href} className="btn btn-sun">{phone.label}</a>
               ))}
+              {resource.price && (
+                <a
+                  href={`https://wa.me/2347084925570?text=${encodeURIComponent(`Hello CCRM, I would like to order the ${resource.title} game.`)}`}
+                  target="_blank"
+                  rel="noopener"
+                  className="btn btn-white"
+                >
+                  Order on WhatsApp
+                </a>
+              )}
             </div>
           </div>
         </div>
       </article>
+      {resource.price && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: `${resource.title} ${resource.type}`,
+            description: resource.seo.description,
+            image: siteUrl + resource.image.src,
+            brand: { "@type": "Brand", name: "CCRM" },
+            offers: {
+              "@type": "Offer",
+              price: resource.price,
+              priceCurrency: "NGN",
+              url: `${siteUrl}/resources/${resource.slug}`,
+              seller: { "@id": `${siteUrl}/#organization` },
+            },
+          }}
+        />
+      )}
 
       <section className="section bg-ccrm-mist">
         <div className="wrap">

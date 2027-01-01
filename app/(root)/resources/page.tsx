@@ -2,13 +2,29 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import CallToAction from "@/components/CallToAction";
-import { featuredResources, resourceCategories, resourcePhones } from "@/constants";
+import { featuredResources, formatPrice, resourceCategories, resourcePhones } from "@/constants";
 import { pageMeta } from "@/lib/seo";
 import { tones } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
 const games = featuredResources.filter((r) => !r.isNewRelease);
 const teaching = featuredResources.filter((r) => r.isNewRelease);
+
+/** The flyers already show each game's name and price, so they are shown whole. */
+const GameItem = ({ resource }: { resource: (typeof featuredResources)[number] }) => (
+  <li>
+    <Link href={`/resources/${resource.slug}`} className="group block">
+      <Image
+        src={resource.image}
+        alt={`${resource.title} ${resource.type.toLowerCase()} flyer`}
+        className="h-auto w-full rounded-2xl border-2 border-ccrm-mist sm:rounded-3xl"
+      />
+      <h3 className="mt-4 text-xl text-ccrm-blue underline-offset-4 group-hover:underline sm:text-2xl">{resource.title}</h3>
+    </Link>
+    <p>{resource.type}</p>
+    {resource.price && <p className="font-display text-xl font-semibold">{formatPrice(resource.price)}</p>}
+  </li>
+);
 
 const ResourceItem = ({ resource }: { resource: (typeof featuredResources)[number] }) => (
   <li>
@@ -19,7 +35,7 @@ const ResourceItem = ({ resource }: { resource: (typeof featuredResources)[numbe
       <p className="mt-5">{resource.type}</p>
       <h3 className="text-2xl text-ccrm-blue underline-offset-4 group-hover:underline">{resource.title}</h3>
     </Link>
-    <p className="mt-2">{resource.description.title.replace(/ (This game( encourages)?|Players will discover|Our card games are designed to):$/, "")}</p>
+    <p className="mt-2">{resource.description.title}</p>
   </li>
 );
 
@@ -66,18 +82,14 @@ const Resources = () => (
       </div>
     </section>
 
-    <section className="pb-16 md:pb-24">
+    <section id="bible-games" className="scroll-mt-24 pb-16 md:pb-24">
       <div className="wrap">
-        <Image
-          src="/web/bible-games.webp"
-          width={1600}
-          height={799}
-          alt="Bible games for children, teens and families: character building, charity, evangelism, victorious Christian living and spiritual warfare"
-          className="h-auto w-full rounded-[2rem] border-2 border-ccrm-mist"
-        />
-        <h2 className="h-section mt-14">Bible games</h2>
-        <ul className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-          {games.map((resource) => <ResourceItem key={resource.title} resource={resource} />)}
+        <h2 className="h-section">Bible games</h2>
+        <p className="mt-4 max-w-3xl text-xl">
+          Six games for children, teens and families. Play, learn and grow in Christ.
+        </p>
+        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-3">
+          {games.map((resource) => <GameItem key={resource.title} resource={resource} />)}
         </ul>
       </div>
     </section>

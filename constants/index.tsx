@@ -7,10 +7,12 @@ import {
   PhoneCallIcon,
   Video,
 } from "lucide-react";
-import fleshandspirit from "@/public/games/flesh-and-spirit.jpg";
-import overcomers from "@/public/games/overcomers.jpg";
-import lovecity from "@/public/games/lovecity.jpg";
-import cardgames from "@/public/games/card-games.jpg";
+import fleshandspirit from "@/public/games/flesh-and-spirit.webp";
+import overcomers from "@/public/games/overcomers.webp";
+import lovecity from "@/public/games/love-city.webp";
+import godsArmour from "@/public/games/gods-armour.webp";
+import godsPower from "@/public/games/gods-power.webp";
+import soulwinner from "@/public/games/soulwinner.webp";
 import gospelTract from "@/public/resources/gospel-tracts.jpg";
 import visualAids from "@/public/resources/training-kits.jpg";
 import holySpiritFlashcards from "@/public/resources/holy-spirit-flashcards.jpg";
@@ -134,6 +136,9 @@ export const resourceCategories = [
   },
 ];
 
+/** e.g. ₦3,000 */
+export const formatPrice = (naira: number) => `₦${naira.toLocaleString("en-NG")}`;
+
 export const resourcePhones = [
   { href: "tel:+2347084925570", label: "0708 492 5570" },
   { href: "tel:+2348062302890", label: "0806 230 2890" },
@@ -154,11 +159,35 @@ export const featuredResources = [
       body: [
         "Challenges you to make wise choices and develop Christ-like character",
         "Encourages Spirit-led living, helping you overcome the flesh",
+        "Discourages lying, stealing, anger and more",
         "Fosters a deeper understanding of spiritual growth and maturity",
       ],
     },
     type: "Bible Board Game",
+    price: 3000,
     image: fleshandspirit,
+  },
+  {
+    slug: "love-city",
+    title: "Love City",
+    details: "The heart-shaped board takes players through a whole city, with a church, hospital, market, school, bank, prison, playground, street corner and Bible club. At each stop there are people to love in practical ways.",
+    contents: [] as string[],
+    seo: {
+      title: "Love City Bible Board Game | Practical Christian Living | CCRM",
+      description: "Love City is a Bible board game that teaches children to visit the sick, help the poor, give to God and share Christ's love. Order from CCRM Nigeria.",
+    },
+    description: {
+      title:
+        "Live out your faith in a city that needs love! This game encourages:",
+      body: [
+        "Practical Christian living: visit the sick and prisoners, help the poor, and give to God",
+        "Selfless acts of kindness: experience the joy of serving others",
+        "Sharing Christ's love with those around you",
+      ],
+    },
+    type: "Bible Board Game",
+    price: 3000,
+    image: lovecity,
   },
   {
     slug: "overcomers",
@@ -178,51 +207,60 @@ export const featuredResources = [
       ],
     },
     type: "Bible Board Game",
+    price: 3000,
     image: overcomers,
   },
   {
-    slug: "love-city",
-    title: "Love City",
-    details: "The heart-shaped board takes players through a whole city, with a market, school, bank, prison, playground, street corner and Bible club. At each stop there are people to love in practical ways.",
-    contents: [] as string[],
+    slug: "gods-armour",
+    title: "God's Armour",
+    details: "The pack has armour cards for the player to use against the attack cards, each with a Bible verse.",
+    contents: ["Armour cards, such as Sword of the Spirit and Helmet of Salvation", "Attack cards", "The Name of Jesus and Holy Ghost cards"] as string[],
     seo: {
-      title: "Love City Bible Board Game | Practical Christian Living | CCRM",
-      description: "Love City is a Bible board game that teaches children to visit the sick, help the poor, give to God and share Christ's love. Order from CCRM Nigeria.",
+      title: "God's Armour Bible Card Game | Ephesians 6 for Children | CCRM",
+      description: "A Bible card game from Nigeria that teaches children, teens and families to overcome attacks and temptations with the armour of God. Order for N1,500.",
     },
     description: {
-      title:
-        "Live out your faith in a city that needs love! This game encourages:",
-      body: [
-        "Practical Christian living: visit the sick, help the poor, and give to God",
-        "Selfless acts of kindness: experience the joy of serving others",
-        "Sharing Christ's love with those around you",
-      ],
+      title: "Put on the armour of God! Players will learn:",
+      body: ["How to overcome attacks and temptations using the pieces of God's armour"],
     },
-    type: "Bible Board Game",
-    image: lovecity,
+    type: "Bible Card Game",
+    price: 1500,
+    image: godsArmour,
   },
   {
-    slug: "bible-card-games",
-    title: "Card Games",
-    details: "The set features three games on spiritual warfare and soul winning.",
-    contents: ["God's Armour Game", "God's Power Game", "Soulwinner playing cards"] as string[],
+    slug: "gods-power",
+    title: "God's Power",
+    details: "Attack cards show what the enemy does, such as sickness and affliction. Power cards show how to overcome, each with a Bible verse.",
+    contents: ["Attack cards", "Power cards, such as Faith, Praise and Prayer"] as string[],
     seo: {
-      title: "Bible Card Games: God's Armour, God's Power & Soulwinner | CCRM",
-      description: "Three Christian card games for children, teens and families on spiritual warfare and soul winning: God's Armour, God's Power and Soulwinner.",
+      title: "God's Power Bible Card Game | Faith, Prayer & Praise | CCRM",
+      description: "A Bible card game that teaches children and teens to overcome through faith, prayer, praise, worship and God's Word. Order from CCRM Nigeria for N1,500.",
     },
     description: {
-      title:
-        "Equip for Battle, Empower for Evangelism. Get ready to engage in epic spiritual battles and emerge victorious for Christ! Our card games are designed to:",
-      body: [
-        "Equip you with powerful strategies to overcome temptations and spiritual attacks from the kingdom of darkness",
-        "Empower you with God's armour and mighty power to withstand the enemy's assaults",
-        "Sharpen your evangelism skills with effective soul-winning strategies",
-      ],
+      title: "Overcome attacks from the kingdom of darkness! Players will learn to use:",
+      body: ["Faith, prayer, praise and worship", "The Name and the Blood of Jesus", "God's Word", "Holy Ghost power"],
     },
-    type: "Bible Card Games",
-    image: cardgames,
+    type: "Bible Card Game",
+    price: 1500,
+    image: godsPower,
   },
-
+  {
+    slug: "soulwinner",
+    title: "Soulwinner",
+    details: "The pack has cards that show ways to tell others about Jesus, and cards for the souls won.",
+    contents: ["Cards with ways to share your faith", "Soul cards", "Key cards"] as string[],
+    seo: {
+      title: "Soulwinner Bible Card Game | Evangelism for Children | CCRM",
+      description: "A Bible card game that teaches children, teens and families how to share their faith and win souls for Christ. Order from CCRM Nigeria for N1,500.",
+    },
+    description: {
+      title: "Learn how to evangelise and win souls! Players will use:",
+      body: ["Personal testimony", "Songs and drama", "Scriptures", "Showing love to others"],
+    },
+    type: "Bible Card Game",
+    price: 1500,
+    image: soulwinner,
+  },
   {
     slug: "childrens-gospel-tract",
     title: "Children's Gospel Tract",
